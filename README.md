@@ -58,9 +58,9 @@ Toda la documentación del proyecto está organizada en el directorio [`docs/`](
 
 ## 5. Estructura del repositorio
 
-- `docs/`: documentación técnica del proyecto.
-- `diagramas/`: esquemas y topología de red.
-- `evidencias/`: capturas de pantalla y pruebas realizadas.
+- [`docs/`](docs/): documentación técnica del proyecto.
+- [Diagrama lógico](diagramas/topologia.md): topología de red y arquitectura del laboratorio.
+- [Evidencias](evidencias/): capturas de pantalla y pruebas realizadas.
 
 ## 6. Estado del proyecto
 
