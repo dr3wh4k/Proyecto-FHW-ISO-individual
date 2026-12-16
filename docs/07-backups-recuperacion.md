@@ -67,18 +67,20 @@ zpool status
 
 ## 5. Comparación y conclusiones
 
-| Tipo RAID | Rendimiento | Redundancia | Capacidad |
+| Configuración | Discos de 50 GB | Fallos de disco tolerados | Capacidad nominal aproximada |
 |---|---|---|---|
-| RAID 0 | Alto | No | 100 GB |
-| RAID 1 | Bueno | Sí | 8 GB |
-| RAIDZ1 | Bueno | Sí | 15 GB |
+| Stripe | 2 | 0 | 100 GB |
+| Mirror | 2 | 1 | 50 GB |
+| RAIDZ1 | 3 | 1 | 100 GB |
+
+La capacidad nominal se calcula a partir de los discos virtuales y la redundancia de cada configuración. El espacio disponible que muestra TrueNAS puede variar por la sobrecarga de ZFS y la unidad de medida. La práctica comprueba la disponibilidad de los datos ante fallos de disco. Para comparar rendimiento harían falta mediciones de lectura y escritura bajo la misma carga.
 
 **Conclusión:**
 
 La implementación de los tres tipos de RAID permite comprobar las diferencias entre rendimiento, capacidad y protección de datos.
 
-RAID 0 destaca por su rendimiento y aprovechamiento del almacenamiento, pero no protege frente a fallos.
+Stripe aprovecha la capacidad nominal de ambos discos. El pool carece de redundancia y queda inaccesible si falla un disco.
 
-RAID 1 proporciona una mayor seguridad mediante la duplicación de datos, mientras que RAIDZ1 permite aprovechar mejor la capacidad de varios discos manteniendo tolerancia al fallo de uno.
+Mirror mantiene los datos disponibles ante el fallo de un disco mediante la duplicación, mientras que RAIDZ1 permite aprovechar mejor la capacidad de varios discos manteniendo tolerancia al fallo de uno.
 
 Para el almacenamiento de copias de seguridad de la infraestructura empresarial se considera especialmente interesante utilizar Mirror o RAIDZ1, ya que ofrecen protección frente al fallo de un disco.
